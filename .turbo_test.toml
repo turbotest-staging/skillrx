@@ -5,6 +5,7 @@
 RAILS_ENV = "test"
 DATABASE_USER = "ubuntu" # v2: this app's default role is skillrx
 CI = "true" # as GitHub Actions sets it
+SE_BROWSER_VERSION = "158" # Capybara 3.40 resets with origin "*", which Chrome 159 rejects
 
 [base_image]
 commands = '''
