@@ -21,7 +21,7 @@ mise use --global ruby@4.0.9
 commands = '''
 bundle install
 bin/rails tailwindcss:build
-bundle exec rails db:create db:migrate
+bundle exec rails db:prepare
 '''
 
 [cache]
