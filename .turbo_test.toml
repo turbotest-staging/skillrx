@@ -4,6 +4,7 @@
 [env]
 RAILS_ENV = "test"
 DATABASE_USER = "ubuntu" # v2: this app's default role is skillrx
+CI = "true" # as GitHub Actions sets it
 
 [base_image]
 commands = '''
