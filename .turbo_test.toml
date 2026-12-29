@@ -28,7 +28,5 @@ bundle exec rails db:prepare
 directories = ["vendor"]
 
 [test_run.default]
-# Diagnosis only: one system spec, backtrace lines dropped so the first error fits the log tail.
-command       = "bash -c 'bundle exec rspec \"$@\" 2>&1 | grep -v \"^ *# /\"; exit ${PIPESTATUS[0]}' _"
-files         = ["spec/system/tags/delete_spec.rb"]
-ignore_files  = ["spec/rails_helper.rb", "spec/spec_helper.rb"]
+command = "bash -c 'chrome --version; command -v google-chrome chrome chromedriver; bundle exec ruby -e \"require %q(selenium-webdriver); p Selenium::WebDriver::SeleniumManager.binary_paths(%q(--browser), %q(chrome))\" 2>&1 | tail -3; bundle exec rspec \"$@\" 2>&1 | grep -v \"^ *# /\" | head -40; exit ${PIPESTATUS[0]}' _"
+files = ["spec/system/tags/delete_spec.rb"]
