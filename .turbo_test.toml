@@ -28,6 +28,7 @@ bundle exec rails db:prepare
 directories = ["vendor"]
 
 [test_run.default]
-command       = "bundle exec rspec"
-files         = ["spec/**/*_spec.rb"]
+# Diagnosis only: one system spec, backtrace lines dropped so the first error fits the log tail.
+command       = "bash -c 'bundle exec rspec \"$@\" 2>&1 | grep -v \"^ *# /\"; exit ${PIPESTATUS[0]}' _"
+files         = ["spec/system/tags/delete_spec.rb"]
 ignore_files  = ["spec/rails_helper.rb", "spec/spec_helper.rb"]
