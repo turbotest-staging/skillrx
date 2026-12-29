@@ -1,0 +1,24 @@
+# v1-style config (turbotest/turbotest#303): v1's own .turbo_test.toml, with only the test
+# command and files changed for this app's RSpec suite.
+[env]
+RAILS_ENV = "test"
+
+[base_image]
+commands = '''
+sudo apt update -y
+sudo apt install -y build-essential gcc g++ make cmake pkg-config
+'''
+
+[before_test_run]
+commands = '''
+bundle install
+bundle exec rails db:migrate
+'''
+
+[cache]
+directories = ["vendor"]
+
+[test_run.default]
+command       = "bundle exec rspec"
+files         = ["spec/**/*_spec.rb"]
+ignore_files  = ["spec/rails_helper.rb", "spec/spec_helper.rb"]
