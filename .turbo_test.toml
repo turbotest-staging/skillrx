@@ -3,22 +3,22 @@
 # image had installed: Ruby, and PostgreSQL with a trusted superuser role for the ubuntu user.
 [env]
 RAILS_ENV = "test"
-DATABASE_USER = "ubuntu" # v2: this app's default role is skillrx
+DATABASE_HOST = "127.0.0.1"
+DATABASE_USER = "postgres"
 CI = "true" # as GitHub Actions sets it
 
 [base_image]
 commands = '''
 sudo apt update -y
 sudo apt install -y build-essential gcc g++ make cmake pkg-config
-sudo apt install -y postgresql
-sudo sed -i 's/scram-sha-256$/trust/' /etc/postgresql/*/main/pg_hba.conf
-sudo systemctl restart postgresql
-sudo -u postgres psql -c "CREATE ROLE ubuntu SUPERUSER LOGIN"
+docker run -d --name postgres --restart unless-stopped -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:5432:5432 postgres:18
+until docker exec postgres pg_isready -U postgres; do sleep 1; done
 mise use --global ruby@4.0.9
 '''
 
 [before_test_run]
 commands = '''
+until docker exec postgres pg_isready -U postgres; do sleep 1; done
 bundle install
 bin/rails tailwindcss:build
 bundle exec rails db:prepare
