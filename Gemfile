@@ -62,6 +62,7 @@ group :test do
   gem "capybara"
   gem "database_cleaner"
   gem "rails-controller-testing"
+  gem "rspec_junit_formatter"
   gem "selenium-webdriver"
   gem "shoulda-matchers"
 end
